@@ -133,7 +133,7 @@ export default function PromoterLanding() {
         <div className="grid sm:grid-cols-3 gap-6">
           <Feature icon={<MapPin className="h-6 w-6" />} title="200+ shops mapped" />
           <Feature icon={<Route className="h-6 w-6" />} title="Build your route in seconds" />
-          <Feature icon={<Globe className="h-6 w-6" />} title="Available in 6 languages" />
+          <Feature icon={<Globe className="h-6 w-6" />} title="Available in 7 languages" />
         </div>
 
         <div className="mt-12 rounded-xl overflow-hidden border bg-muted/30 aspect-video flex items-center justify-center">

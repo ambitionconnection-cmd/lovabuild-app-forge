@@ -449,7 +449,7 @@
     "globalReachLabel": "全球覆盖：",
     "globalReachDesc": "150+ 品牌、200+ 商店、12+ 城市。",
     "languageLabel": "您的语言：",
-    "languageDesc": "支持8种语言浏览，包括日语、中文和韩语。",
+    "languageDesc": "支持7种语言浏览，包括日语、中文和韩语。",
     "communityLabel": "社区优先：",
     "communityDesc": "一个专属的空间，让您被发现，也发现他人。",
     "getInTouchTitle": "联系我们",
@@ -525,7 +525,7 @@
   },
   "onboardingCards": {
     "chooseLanguage": "选择您的语言",
-    "languageNote": "FLYAF 支持 8 种语言。您可以随时在「更多 → 语言」中更改。",
+    "languageNote": "FLYAF 支持 7 种语言。您可以随时在「更多 → 语言」中更改。",
     "continue": "继续 →",
     "skip": "跳过 →",
     "startExploring": "开始探索",
@@ -592,7 +592,7 @@
     "more1": "<strong>我的FLYAF</strong> — 您的个人空间：保存的路线、收藏的品牌和商店。",
     "more2": "<strong>登录标志</strong> — 我的FLYAF、个人资料和通知需要免费账户。30秒内即可登录。",
     "more3": "<strong>联系我们</strong> — 直接给FLYAF团队发消息。也可以在此提交您认为应该加入索引的品牌。",
-    "more4": "<strong>语言区域</strong> — 滚动查看所有8种语言。点击任意按钮即可立即切换整个应用。",
+    "more4": "<strong>语言区域</strong> — 滚动查看所有7种语言。点击任意按钮即可立即切换整个应用。",
     "more5": "<strong>当前语言（红色按钮）</strong> — 当前选择的语言。点击其他语言按钮切换。您的选择会在会话间保存。",
     "moreTip": "<strong>首次使用？</strong> 在探索其他功能之前先在这里切换语言 — 所有菜单和描述都会变成您选择的语言。"
   }

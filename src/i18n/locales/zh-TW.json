@@ -449,7 +449,7 @@
     "globalReachLabel": "全球覆蓋：",
     "globalReachDesc": "150+ 品牌、200+ 商店、12+ 城市。",
     "languageLabel": "您的語言：",
-    "languageDesc": "支援8種語言瀏覽，包括日語、中文和韓語。",
+    "languageDesc": "支援7種語言瀏覽，包括日語、中文和韓語。",
     "communityLabel": "社群優先：",
     "communityDesc": "一個專屬的空間，讓您被發現，也發現他人。",
     "getInTouchTitle": "聯絡我們",
@@ -525,7 +525,7 @@
   },
   "onboardingCards": {
     "chooseLanguage": "選擇您的語言",
-    "languageNote": "FLYAF 支援 8 種語言。您可以隨時在「更多 → 語言」中更改。",
+    "languageNote": "FLYAF 支援 7 種語言。您可以隨時在「更多 → 語言」中更改。",
     "continue": "繼續 →",
     "skip": "略過 →",
     "startExploring": "開始探索",
@@ -592,7 +592,7 @@
     "more1": "<strong>我的FLYAF</strong> — 您的個人空間：儲存的路線、收藏的品牌和商店。",
     "more2": "<strong>登入標誌</strong> — 我的FLYAF、個人資料和通知需要免費帳戶。",
     "more3": "<strong>聯絡我們</strong> — 直接給FLYAF團隊發訊息。也可以提交品牌。",
-    "more4": "<strong>語言區域</strong> — 捲動查看所有8種語言。點擊即可立即切換。",
+    "more4": "<strong>語言區域</strong> — 捲動查看所有7種語言。點擊即可立即切換。",
     "more5": "<strong>目前語言（紅色按鈕）</strong> — 目前選擇的語言。您的選擇會被記住。",
     "moreTip": "<strong>首次使用？</strong> 在探索前先切換語言 — 所有選單和描述都會變成您選擇的語言。"
   }

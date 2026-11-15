@@ -15,6 +15,7 @@ const languages = [
   { code: 'zh-TW', name: '繁體中文', flag: '🇹🇼' },
   { code: 'ko', name: '한국어', flag: '🇰🇷' },
   { code: 'ja', name: '日本語', flag: '🇯🇵' },
+  { code: 'th', name: 'ภาษาไทย', flag: '🇹🇭' },
 ];
 
 export const LanguageSwitcher = () => {
