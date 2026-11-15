@@ -478,7 +478,7 @@
     "globalReachLabel": "Global Reach:",
     "globalReachDesc": "150+ brands, 200+ shops, 12+ cities.",
     "languageLabel": "Your Language:",
-    "languageDesc": "Navigate in 8 languages, including Japanese, Chinese, and Korean.",
+    "languageDesc": "Navigate in 7 languages, including Japanese, Chinese, and Korean.",
     "communityLabel": "Community First:",
     "communityDesc": "A dedicated space to discover and be discovered.",
     "getInTouchTitle": "Get In Touch",
@@ -533,7 +533,7 @@
   },
   "onboardingCards": {
     "chooseLanguage": "Choose your language",
-    "languageNote": "FLYAF works in 8 languages. You can change this any time in More → Language.",
+    "languageNote": "FLYAF works in 7 languages. You can change this any time in More → Language.",
     "continue": "Continue →",
     "skip": "Skip →",
     "startExploring": "Start exploring",
@@ -600,7 +600,7 @@
     "more1": "<strong>My FLYAF</strong> — your personal space: saved routes, favourited brands, favourited shops. Everything you've hearted anywhere in the app collects here.",
     "more2": "<strong>Sign In badge</strong> — My FLYAF, Profile, and Notifications require a free account. Tap Sign In — takes under 30 seconds with Apple, Google, or email.",
     "more3": "<strong>Contact</strong> — message the FLYAF team directly. Also where to submit a brand you think should be in the Index. No sign-in needed.",
-    "more4": "<strong>Language section</strong> — scroll right to see all 8 languages. Tap any pill to switch the entire app instantly. Also accessible via Settings → Language.",
+    "more4": "<strong>Language section</strong> — scroll right to see all 7 languages. Tap any pill to switch the entire app instantly. Also accessible via Settings → Language.",
     "more5": "<strong>Active language (red pill)</strong> — currently selected language. Tap any other language pill to switch. Your choice is saved and remembered across sessions.",
     "moreTip": "<strong>First time?</strong> Switch your language here before exploring anything else — all menus, descriptions, and labels will be in your language from that point on."
   }

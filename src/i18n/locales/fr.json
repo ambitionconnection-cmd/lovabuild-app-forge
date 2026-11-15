@@ -449,7 +449,7 @@
     "globalReachLabel": "Portée mondiale :",
     "globalReachDesc": "Plus de 150 marques, 200 boutiques, 12 villes.",
     "languageLabel": "Votre langue :",
-    "languageDesc": "Naviguez en 8 langues, dont le japonais, le chinois et le coréen.",
+    "languageDesc": "Naviguez en 7 langues, dont le japonais, le chinois et le coréen.",
     "communityLabel": "Communauté d'abord :",
     "communityDesc": "Un espace dédié pour découvrir et être découvert.",
     "getInTouchTitle": "Contactez-nous",
@@ -525,7 +525,7 @@
   },
   "onboardingCards": {
     "chooseLanguage": "Choisissez votre langue",
-    "languageNote": "FLYAF fonctionne en 8 langues. Vous pouvez changer à tout moment dans Plus → Langue.",
+    "languageNote": "FLYAF fonctionne en 7 langues. Vous pouvez changer à tout moment dans Plus → Langue.",
     "continue": "Continuer →",
     "skip": "Passer →",
     "startExploring": "Commencer à explorer",
@@ -592,7 +592,7 @@
     "more1": "<strong>Mon FLYAF</strong> — votre espace personnel : itinéraires sauvegardés, marques et boutiques favorites.",
     "more2": "<strong>Badge Connexion</strong> — Mon FLYAF, Profil et Notifications nécessitent un compte gratuit. Connexion en 30 secondes.",
     "more3": "<strong>Contact</strong> — envoyez un message à l'équipe FLYAF. Aussi pour soumettre une marque.",
-    "more4": "<strong>Section Langue</strong> — faites défiler pour voir les 8 langues. Appuyez pour changer instantanément.",
+    "more4": "<strong>Section Langue</strong> — faites défiler pour voir les 7 langues. Appuyez pour changer instantanément.",
     "more5": "<strong>Langue active (pilule rouge)</strong> — langue actuellement sélectionnée. Votre choix est mémorisé.",
     "moreTip": "<strong>Première fois ?</strong> Changez votre langue ici avant d'explorer — tous les menus et descriptions seront dans votre langue."
   }

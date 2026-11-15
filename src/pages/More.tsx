@@ -152,7 +152,8 @@ const More = () => {
             {[
               { code: 'en', label: 'English', flag: '🇬🇧' },
               { code: 'fr', label: 'Français', flag: '🇫🇷' },
-              { code: 'zh-CN', label: '中文', flag: '🇨🇳' },
+              { code: 'zh-CN', label: '简体中文', flag: '🇨🇳' },
+              { code: 'zh-TW', label: '繁體中文', flag: '🇹🇼' },
               { code: 'ja', label: '日本語', flag: '🇯🇵' },
               { code: 'ko', label: '한국어', flag: '🇰🇷' },
               { code: 'th', label: 'ไทย', flag: '🇹🇭' },
@@ -161,7 +162,7 @@ const More = () => {
                 key={lang.code}
                 onClick={() => { i18n.changeLanguage(lang.code); toast.success(`Language changed to ${lang.label}`); }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                  i18n.language === lang.code || (lang.code === 'en' && !['fr','zh-CN','ja','ko','th'].includes(i18n.language))
+                  i18n.language === lang.code || (lang.code === 'en' && !['fr','zh-CN','zh-TW','ja','ko','th'].includes(i18n.language))
                     ? 'bg-[#AD3A49] text-white'
                     : 'bg-white/5 text-white/60 hover:bg-white/10 border border-white/10'
                 }`}
