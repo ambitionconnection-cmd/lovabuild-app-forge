@@ -148,10 +148,10 @@ export function trackPageView(pageName: string): void {
 }
 
 /** Track a conversion funnel event */
-export function trackEvent(eventName: string, metadata: Record<string, any> = {}): void {
+export function trackEvent(eventName: string, metadata: Record<string, any> = {}, options: { anonymous?: boolean } = {}): void {
   try {
     const sessionId = getSessionId();
-    const { isAuthenticated, userId } = getAuthInfo();
+    const { isAuthenticated, userId } = options.anonymous ? { isAuthenticated: false, userId: null } : getAuthInfo();
 
     supabase.from('app_events').insert({
       session_id: sessionId,

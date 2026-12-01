@@ -116,7 +116,7 @@ export function AdminSidebar({ activeTab, onTabChange }: AdminSidebarProps) {
 
   return (
     <Sidebar className={isCollapsed ? "w-14" : "w-64"} collapsible="icon">
-      <SidebarContent className="bg-card border-r">
+      <SidebarContent className="bg-card border-r lg:pt-12">
         {navGroups.map((group) => {
           const isGroupOpen = openGroups.includes(group.label);
           const GroupIcon = group.icon;

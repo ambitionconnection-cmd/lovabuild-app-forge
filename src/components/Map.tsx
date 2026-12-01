@@ -583,6 +583,8 @@ const Map: React.FC<MapProps> = ({
           return;
         }
 
+        trackEvent('shop_opened', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+        window.__lovableEvents?.track?.('project.shop_opened', { shop_id: shop.id, city: shop.city ?? '' });
         // Desktop: show popup with action buttons
         const popupId = `popup-${shop.id}`;
         const popup = new mapboxgl.Popup({ 

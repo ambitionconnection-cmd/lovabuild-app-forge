@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.shop_added_to_route": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully adds a new shop stop to their route.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "shop_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shop_id",
+          "city"
+        ],
+        "type": "object"
+      }
+    },
+    "project.shop_directions_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor starts directions to an individual shop.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "shop_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shop_id",
+          "city"
+        ],
+        "type": "object"
+      }
+    },
+    "project.shop_opened": {
+      "event_schema_version": 1,
+      "description": "A visitor opens a shop detail or map popup.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "shop_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shop_id",
+          "city"
+        ],
+        "type": "object"
+      }
+    },
+    "project.shop_website_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor follows a shop's official website link.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "shop_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shop_id",
+          "city"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { trackEvent } from '@/lib/analytics';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { MapPin, Navigation, Info, ChevronUp, ExternalLink, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -440,6 +441,8 @@ export const ShopsBottomSheet: React.FC<ShopsBottomSheetProps> = ({
                                         ? `maps://maps.apple.com/?daddr=${destination}&dirflg=d`
                                         : `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
                                       window.open(url, '_blank');
+                                      trackEvent('shop_directions_clicked', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+                                      window.__lovableEvents?.track?.('project.shop_directions_clicked', { shop_id: shop.id, city: shop.city ?? '' });
                                     }}
                                   >
                                     <ExternalLink className="w-3.5 h-3.5" />

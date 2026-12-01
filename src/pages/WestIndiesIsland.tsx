@@ -1,3 +1,4 @@
+import { trackEvent } from '@/lib/analytics';
 import { useEffect, useState, useMemo } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowLeft, MapPin, Instagram, Globe, Phone } from "lucide-react";
@@ -154,7 +155,7 @@ export default function WestIndiesIsland() {
                       </a>
                     )}
                     {s.official_site && (
-                      <a href={s.official_site} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground">
+                      <a href={s.official_site} onClick={() => { trackEvent('shop_website_clicked', { shop_id: s.id, city: s.city ?? '' }, { anonymous: true }); window.__lovableEvents?.track?.('project.shop_website_clicked', { shop_id: s.id, city: s.city ?? '' }); }} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground">
                         <Globe className="w-4 h-4" />
                       </a>
                     )}

@@ -464,9 +464,9 @@ export default function Admin() {
       <div className="min-h-screen flex w-full bg-background pt-0 lg:pt-14">
         <AdminSidebar activeTab={activeTab} onTabChange={setActiveTab} />
         
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           <header className="sticky top-14 lg:top-14 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <div className="flex h-16 items-center gap-4 px-6">
+            <div className="flex min-h-16 items-center gap-2 sm:gap-4 px-3 sm:px-6 py-2">
               <SidebarTrigger />
               <Button
                 variant="ghost"
@@ -475,12 +475,13 @@ export default function Admin() {
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
-              <div className="flex-1">
-                <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-                <p className="text-sm text-muted-foreground">Manage security, content, and analytics</p>
+              <div className="flex-1 min-w-0">
+                <h1 className="text-lg sm:text-2xl font-bold">Admin Dashboard</h1>
+                <p className="hidden sm:block text-sm text-muted-foreground">Manage security, content, and analytics</p>
               </div>
               <Button
                 variant="default"
+                className="shrink-0 text-xs sm:text-sm"
                 onClick={() => setActiveTab('user-analytics')}
               >
                 View Analytics
@@ -488,7 +489,7 @@ export default function Admin() {
             </div>
           </header>
 
-          <main className="p-6">
+          <main className="p-3 sm:p-6 min-w-0">
             <AdminNotificationBanner onNavigate={setActiveTab} />
             <AdminStatsCards
               totalBrands={stats.totalBrands}
@@ -683,14 +684,14 @@ export default function Admin() {
             {activeTab === "brands" && (
               <div className="space-y-6">
                 <BrandManagement />
-                <BulkBrandImport onImportComplete={() => fetchBrands()} />
+                <BulkBrandImport onImportComplete={() => {}} />
               </div>
             )}
 
             {activeTab === "shops" && (
               <div className="space-y-6">
                 <ShopManagement />
-                <BulkShopImport onImportComplete={() => fetchBrands()} />
+                <BulkShopImport onImportComplete={() => {}} />
               </div>
             )}
 

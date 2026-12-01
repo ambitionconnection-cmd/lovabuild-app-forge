@@ -1,3 +1,4 @@
+import { trackEvent } from '@/lib/analytics';
 import { DesktopSidePanel } from "@/components/DesktopSidePanel";
 import { RouteSidePanel } from "@/components/RouteSidePanel";
 import { useState, useEffect, useCallback, useRef } from "react";
@@ -189,6 +190,8 @@ const Directions = () => {
       const shop = shops.find(s => s.id === detail.shopId);
       if (shop) {
         setSelectedShopForDetails(shop);
+        trackEvent('shop_opened', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+        window.__lovableEvents?.track?.('project.shop_opened', { shop_id: shop.id, city: shop.city ?? '' });
       }
     };
     window.addEventListener('map:openShopDetail', handleOpenShopDetail);
@@ -337,6 +340,8 @@ const Directions = () => {
       const shop = shops.find(s => s.id === e.detail.shopId);
       if (shop) {
         setSelectedShopForDetails(shop);
+        trackEvent('shop_opened', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+        window.__lovableEvents?.track?.('project.shop_opened', { shop_id: shop.id, city: shop.city ?? '' });
         setDetailsModalOpen(true);
       }
     };
@@ -346,6 +351,8 @@ const Directions = () => {
       if (shop && !journeyStops.find(s => s.id === shop.id)) {
         haptic.success();
         setJourneyStops(prev => [...prev, shop]);
+        trackEvent('shop_added_to_route', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+        window.__lovableEvents?.track?.('project.shop_added_to_route', { shop_id: shop.id, city: shop.city ?? '' });
         toast({
           title: "Added to journey",
           description: `${shop.name} has been added to your route.`,
@@ -547,6 +554,8 @@ const Directions = () => {
     if (!journeyStops.find(s => s.id === shop.id)) {
       haptic.success();
       setJourneyStops([...journeyStops, shop]);
+      trackEvent('shop_added_to_route', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+      window.__lovableEvents?.track?.('project.shop_added_to_route', { shop_id: shop.id, city: shop.city ?? '' });
       setSelectedShop(null);
     }
   };
@@ -566,10 +575,14 @@ const Directions = () => {
         `https://www.google.com/maps/dir/?api=1&destination=${shop.latitude},${shop.longitude}`,
         '_blank'
       );
+      trackEvent('shop_directions_clicked', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+      window.__lovableEvents?.track?.('project.shop_directions_clicked', { shop_id: shop.id, city: shop.city ?? '' });
     }
   };
 
   const openShopDetails = (shop: ShopType) => {
+    trackEvent('shop_opened', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+    window.__lovableEvents?.track?.('project.shop_opened', { shop_id: shop.id, city: shop.city ?? '' });
     setSelectedShopForDetails(shop);
     setDetailsModalOpen(true);
   };

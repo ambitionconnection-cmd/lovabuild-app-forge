@@ -1,3 +1,4 @@
+import { trackEvent } from '@/lib/analytics';
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -316,6 +317,11 @@ const ShopMap = () => {
       const coordinates = (e.features[0].geometry as GeoJSON.Point).coordinates.slice() as [number, number];
       const props = e.features[0].properties;
 
+      const shop = shops.find(row => row.id === props?.id);
+      if (shop) {
+        trackEvent('shop_opened', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+        window.__lovableEvents?.track?.('project.shop_opened', { shop_id: shop.id, city: shop.city ?? '' });
+      }
       // Create popup content with styling
       const isMultiBrand = props.is_multi_brand === true || props.is_multi_brand === 'true';
       const popupContent = `
@@ -390,10 +396,16 @@ const ShopMap = () => {
         </div>
       `;
 
-      new mapboxgl.Popup({ offset: 25, closeButton: true, closeOnClick: true })
+      const popup = new mapboxgl.Popup({ offset: 25, closeButton: true, closeOnClick: true })
         .setLngLat(coordinates)
         .setHTML(popupContent)
         .addTo(map.current);
+      if (shop) {
+        popup.getElement()?.querySelector('a[target="_blank"]')?.addEventListener('click', () => {
+          trackEvent('shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+          window.__lovableEvents?.track?.('project.shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' });
+        });
+      }
     });
 
     // Change cursor on hover

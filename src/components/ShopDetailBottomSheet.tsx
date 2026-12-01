@@ -356,14 +356,14 @@ const ShopDetailBottomSheet: React.FC<ShopDetailBottomSheetProps> = ({
           {/* External links */}
           <div className="px-4 py-3 flex flex-col gap-2">
             {brand?.official_website && (
-              <a href={brand.official_website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+              <a href={brand.official_website} onClick={() => { trackEvent('shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true }); window.__lovableEvents?.track?.('project.shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' }); }} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
                 <Globe className="w-4 h-4 text-[#C3C9C9]" />
                 <span className="text-sm text-[#C3C9C9]">{t('shops.officialWebsite')}</span>
                 <ExternalLink className="w-3.5 h-3.5 text-[#A3A39E ml-auto" />
               </a>
             )}
             {shop.official_site && shop.official_site !== brand?.official_website && (
-              <a href={shop.official_site} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+              <a href={shop.official_site} onClick={() => { trackEvent('shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true }); window.__lovableEvents?.track?.('project.shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' }); }} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
                 <Globe className="w-4 h-4 text-[#C3C9C9]" />
                 
 <span className="text-sm text-[#C3C9C9]">{t('shops.shopWebsite')}</span>

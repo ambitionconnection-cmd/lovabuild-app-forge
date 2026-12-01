@@ -1,3 +1,4 @@
+import { trackEvent } from '@/lib/analytics';
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
@@ -109,6 +110,10 @@ export const ShopDetailsModal = ({
                   <p className="font-medium">Website</p>
                   <a
                     href={shop.official_site}
+                    onClick={() => {
+                      trackEvent('shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' }, { anonymous: true });
+                      window.__lovableEvents?.track?.('project.shop_website_clicked', { shop_id: shop.id, city: shop.city ?? '' });
+                    }}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-primary hover:underline"
