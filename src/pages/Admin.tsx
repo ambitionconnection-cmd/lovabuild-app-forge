@@ -682,15 +682,15 @@ export default function Admin() {
 
             {activeTab === "brands" && (
               <div className="space-y-6">
-                <BulkBrandImport onImportComplete={() => window.location.reload()} />
                 <BrandManagement />
+                <BulkBrandImport onImportComplete={() => fetchBrands()} />
               </div>
             )}
 
             {activeTab === "shops" && (
               <div className="space-y-6">
-                <BulkShopImport onImportComplete={() => window.location.reload()} />
                 <ShopManagement />
+                <BulkShopImport onImportComplete={() => fetchBrands()} />
               </div>
             )}
 

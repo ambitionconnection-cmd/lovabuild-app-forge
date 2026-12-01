@@ -7,12 +7,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import { Plus, Pencil, Trash2, Search, ChevronDown, ChevronRight } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, ChevronDown, ChevronRight, Download } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { showUndoToast } from "@/hooks/useAdminUndo";
 import { ShopEditModal } from "./ShopEditModal";
 import type { Tables } from "@/integrations/supabase/types";
+
+import { AdminDataFilters, useAdminDataFilters } from './admin/AdminDataFilters';
+import { ShopDataHealth } from './admin/ShopDataHealth';
+import { loadAdminRows } from '@/lib/adminDataAccess';
+import { matchesFilters, duplicateAddressIds, downloadCSV, exportRows } from '@/lib/adminDataTools';
 
 type Shop = Tables<"shops">;
 type Brand = Tables<"brands">;
@@ -24,6 +29,7 @@ interface BrandGroup {
 }
 
 export const ShopManagement = () => {
+  const [filters, setFilters] = useAdminDataFilters("shops");
   const [shops, setShops] = useState<Shop[]>([]);
   const [brands, setBrands] = useState<Brand[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,18 +42,18 @@ export const ShopManagement = () => {
 
   useEffect(() => {
     fetchData();
+    const refresh = () => { fetchData(); setSelectedShops(new Set()); };
+    window.addEventListener('admin:shops-changed', refresh);
+    window.addEventListener('admin:brands-changed', refresh);
+    return () => { window.removeEventListener('admin:shops-changed', refresh); window.removeEventListener('admin:brands-changed', refresh); };
   }, []);
+  useEffect(() => { setSelectedShops(new Set()); }, [filters, searchQuery]);
 
   const fetchData = async () => {
     try {
-      const [shopsResult, brandsResult] = await Promise.all([
-        supabase.from("shops").select("*").order("name"),
-        supabase.from("brands").select("*").order("name"),
-      ]);
-      if (shopsResult.error) throw shopsResult.error;
-      if (brandsResult.error) throw brandsResult.error;
-      setShops(shopsResult.data || []);
-      setBrands(brandsResult.data || []);
+      const [shopRows, brandRows] = await Promise.all([loadAdminRows('shops'), loadAdminRows('brands')]);
+      setShops(shopRows as Shop[]);
+      setBrands(brandRows as Brand[]);
     } catch (error: any) {
       console.error("Error fetching data:", error);
       toast.error("Failed to load shops");
@@ -57,18 +63,20 @@ export const ShopManagement = () => {
   };
 
   const filteredShops = useMemo(() => {
-    if (!searchQuery) return shops;
+    const duplicates = duplicateAddressIds(shops.filter(row => filters.active === 'true' ? row.is_active === true : true));
+    const matching = shops.filter(row => matchesFilters(row, 'shops', filters, duplicates));
+    if (!searchQuery) return matching;
     const query = normalizeSearch(searchQuery);
-    return shops.filter(
+    return matching.filter(
       (shop) =>
         normalizeSearch(shop.name).includes(query) ||
         normalizeSearch(shop.city).includes(query) ||
         normalizeSearch(shop.country).includes(query) ||
         normalizeSearch(shop.address).includes(query)
     );
-  }, [searchQuery, shops]);
+  }, [searchQuery, shops, filters]);
 
-  const isSearching = searchQuery.length > 0;
+  const isSearching = searchQuery.length > 0 || Object.values(filters).some(value => value !== "all" && value !== false);
 
   const getBrandName = (brandId: string | null) => {
     if (!brandId) return "-";
@@ -172,7 +180,7 @@ export const ShopManagement = () => {
   };
 
   const toggleSelectAll = () => {
-    if (selectedShops.size === filteredShops.length) {
+    if (filteredShops.length > 0 && filteredShops.every(shop => selectedShops.has(shop.id))) {
       setSelectedShops(new Set());
     } else {
       setSelectedShops(new Set(filteredShops.map((s) => s.id)));
@@ -212,7 +220,7 @@ export const ShopManagement = () => {
   const renderShopRow = (shop: Shop, indent = false) => (
     <TableRow key={shop.id}>
       <TableCell>
-        <Checkbox checked={selectedShops.has(shop.id)} onCheckedChange={() => toggleSelectShop(shop.id)} />
+        <Checkbox aria-label={`Select ${shop.name}`} checked={selectedShops.has(shop.id)} onCheckedChange={() => toggleSelectShop(shop.id)} />
       </TableCell>
       <TableCell className={`font-medium ${indent ? "pl-8" : ""}`}>{shop.name}</TableCell>
       <TableCell>{getBrandName(shop.brand_id)}</TableCell>
@@ -254,11 +262,12 @@ export const ShopManagement = () => {
 
   return (
     <>
+      <ShopDataHealth shops={shops} onFilter={(value) => { setSearchQuery(''); setFilters(value); }} />
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-3">
             <CardTitle>Shop Management</CardTitle>
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-wrap">
               {selectedShops.size > 0 && (
                 <>
                   <Button variant="outline" size="sm" onClick={() => handleBulkActivate(true)}>
@@ -269,6 +278,7 @@ export const ShopManagement = () => {
                   </Button>
                 </>
               )}
+              <Button variant="outline" disabled={!filteredShops.length} onClick={() => downloadCSV('shops', exportRows(filteredShops, selectedShops).map(shop => ({...shop, brand_name: brands.find(brand => brand.id === shop.brand_id)?.name ?? ''})))}><Download className="w-4 h-4 mr-2" />Export CSV</Button>
               <Button onClick={handleAdd}>
                 <Plus className="w-4 h-4 mr-2" />
                 Add Shop
@@ -289,13 +299,15 @@ export const ShopManagement = () => {
             </div>
           </div>
 
+          <AdminDataFilters rows={shops} kind="shops" filters={filters} onChange={setFilters} />
+          <label className="flex items-center gap-2 mb-3 text-sm"><Checkbox aria-label="Select all filtered shops" checked={filteredShops.length > 0 && filteredShops.every(shop => selectedShops.has(shop.id))} onCheckedChange={toggleSelectAll} />Select all filtered ({filteredShops.length})</label>
           <div className="rounded-md border">
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-12">
                     <Checkbox
-                      checked={selectedShops.size === filteredShops.length && filteredShops.length > 0}
+                      checked={filteredShops.length > 0 && filteredShops.every(shop => selectedShops.has(shop.id)) && filteredShops.length > 0}
                       onCheckedChange={toggleSelectAll}
                     />
                   </TableHead>
