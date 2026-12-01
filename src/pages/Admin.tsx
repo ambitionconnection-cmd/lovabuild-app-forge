@@ -27,6 +27,7 @@ import { DataExports } from '@/components/DataExports';
 import { Tables } from '@/integrations/supabase/types';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AdminSidebar } from '@/components/AdminSidebar';
+import { AdminGuide } from '@/components/admin/AdminGuide';
 import { AdminStatsCards } from '@/components/AdminStatsCards';
 import { FeaturedBrandManagement } from '@/components/FeaturedBrandManagement';
 import { CollectionManagement } from '@/components/CollectionManagement';
@@ -759,6 +760,8 @@ export default function Admin() {
             {activeTab === "email-notifications" && (
               <AdminNotificationPreferences />
             )}
+
+            {activeTab === "guide" && <AdminGuide />}
 
             {activeTab === "stf-analytics" && (
               <ShopThisFitAnalytics />

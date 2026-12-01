@@ -1,4 +1,4 @@
-import { Shield, Lock, FileText, Users, Store, Package, Calendar, Mail, Clock, Image, ChevronRight, MessageSquare, Download, Eye, Star, Layers, Archive, Gift, Inbox, Bell, ShoppingBag, BarChart3 } from "lucide-react";
+import { Shield, Lock, FileText, Users, Store, Package, Calendar, Mail, Clock, Image, ChevronRight, MessageSquare, Download, Eye, Star, Layers, Archive, Gift, Inbox, Bell, ShoppingBag, BarChart3, GraduationCap } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -17,6 +17,11 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { useState } from "react";
 
 const navGroups = [
+  {
+    label: "Help",
+    icon: GraduationCap,
+    items: [{ title: "Admin Tutorial", value: "guide", icon: GraduationCap }],
+  },
   {
     label: "Security",
     icon: Shield,
