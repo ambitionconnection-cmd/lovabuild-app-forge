@@ -27,6 +27,7 @@ export type Database = {
           notify_pending_posts: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drop_id: string
@@ -112,6 +114,7 @@ export type Database = {
           pro_duration_days: number | null
           uses_count: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -144,6 +147,7 @@ export type Database = {
           session_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_name: string
@@ -176,6 +180,7 @@ export type Database = {
           thumbnail_url: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           created_at?: string
@@ -219,6 +224,7 @@ export type Database = {
           resolved_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           brand_name: string
@@ -270,6 +276,7 @@ export type Database = {
           tiktok_url: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_url?: string | null
           banner_url?: string | null
@@ -319,6 +326,7 @@ export type Database = {
           redeemed_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code_id: string
           id?: string
@@ -354,6 +362,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_ids?: string[]
           cover_image_url?: string | null
@@ -392,6 +401,7 @@ export type Database = {
           subject: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -436,6 +446,7 @@ export type Database = {
           updated_at: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_link?: string | null
           brand_id?: string | null
@@ -507,6 +518,7 @@ export type Database = {
           metadata: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_type: string
@@ -535,6 +547,7 @@ export type Database = {
           is_active: boolean
           start_date: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           created_at?: string
@@ -572,6 +585,7 @@ export type Database = {
           last_attempt: string
           locked_until: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -599,6 +613,7 @@ export type Database = {
           last_attempt: string
           locked_until: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -628,6 +643,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -667,6 +683,7 @@ export type Database = {
           user_id: string | null
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_authenticated?: boolean
@@ -703,6 +720,7 @@ export type Database = {
           tiktok_handle: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -757,6 +775,7 @@ export type Database = {
           total_payout: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -816,6 +835,7 @@ export type Database = {
           user_id: string | null
           visited_at: string
         }
+        ComputedFields: never
         Insert: {
           capped?: boolean
           duplicate?: boolean
@@ -864,6 +884,7 @@ export type Database = {
           name: string
           paid_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           city: string
@@ -889,15 +910,16 @@ export type Database = {
           created_at: string | null
           id: string
           name: string
-          stops: Json
+          stops: NonNullable<Json>
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
           name: string
-          stops: Json
+          stops: NonNullable<Json>
           updated_at?: string | null
           user_id?: string | null
         }
@@ -905,7 +927,7 @@ export type Database = {
           created_at?: string | null
           id?: string
           name?: string
-          stops?: Json
+          stops?: NonNullable<Json>
           updated_at?: string | null
           user_id?: string | null
         }
@@ -924,6 +946,7 @@ export type Database = {
           schedule_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_email: string
           admin_id: string
@@ -961,6 +984,7 @@ export type Database = {
           user_email: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_data?: Json | null
@@ -989,21 +1013,22 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
-          stops: Json
+          stops: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
           created_by?: string | null
           id?: string
-          stops: Json
+          stops: NonNullable<Json>
         }
         Update: {
           code?: string
           created_at?: string
           created_by?: string | null
           id?: string
-          stops?: Json
+          stops?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -1020,6 +1045,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1080,6 +1106,7 @@ export type Database = {
           slug: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           brand_id?: string | null
@@ -1147,6 +1174,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1175,6 +1203,7 @@ export type Database = {
           id: string
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           id?: string
@@ -1218,6 +1247,7 @@ export type Database = {
           tiktok_handle: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           city?: string | null
@@ -1258,6 +1288,7 @@ export type Database = {
           is_notified: boolean | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           drop_id: string
@@ -1303,6 +1334,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           created_at?: string | null
@@ -1339,6 +1371,7 @@ export type Database = {
           shop_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1382,6 +1415,7 @@ export type Database = {
           following_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -1403,6 +1437,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1431,6 +1466,7 @@ export type Database = {
           session_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           browser?: string | null
           country?: string | null
@@ -1470,6 +1506,7 @@ export type Database = {
           last_event_at: string | null
           total_events: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       shops_public: {
@@ -1496,6 +1533,7 @@ export type Database = {
           slug: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           brand_id?: string | null
@@ -1554,9 +1592,18 @@ export type Database = {
       }
     }
     Functions: {
-      cleanup_old_ip_attempts: { Args: never; Returns: undefined }
-      cleanup_old_login_attempts: { Args: never; Returns: undefined }
-      get_current_user_email: { Args: never; Returns: string }
+      cleanup_old_ip_attempts: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_login_attempts: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_current_user_email: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_popular_brands_for_radar: {
         Args: { brand_limit?: number }
         Returns: {
